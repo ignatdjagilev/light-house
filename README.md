@@ -1,69 +1,69 @@
 # Light House
 
-Пошаговая тактика на шестиугольном поле. Вы защищаете маяк: днём собираете топливо, ночью держите врагов в свете. Чтобы победить, нужно пережить 3 ночи.
+A turn-based tactics game on a hex board. You defend a lighthouse: gather fuel by day, keep enemies in the light by night. Survive 3 nights to win.
 
-Сделано на Blueprints в Unreal Engine 5.9.
+Made with Blueprints in Unreal Engine 5.9.
 
-![Ночь: враги идут к маяку](docs/screenshots/night.png)
+![Night: enemies closing in on the lighthouse](docs/screenshots/night.png)
 
-## Как играть
+## How to play
 
-Партия длится 18 ходов: три хода дня, три хода ночи, и так три раза. Если прочность маяка (10) упадёт до нуля, вы проиграли.
+A game lasts 18 turns: three turns of day, three turns of night, three times over. If the lighthouse's health (10) drops to zero, you lose.
 
-- **Свет.** Маяк освещает клетки вокруг себя, а луч достаёт до края поля. Врагов видно только на свету, и только там их можно атаковать. Большинство врагов на свету ещё и сгорает, теряя по 1 здоровью за ход.
-- **Топливо.** Включённый луч тратит 1 за ход, ночь ещё 1. Без топлива луч гаснет, а круг света ночью сужается.
-- **Отряды.** За ход каждый может один раз переместиться и один раз атаковать. Чтобы подобрать топливо (+3), встаньте на клетку с ним.
+- **Light.** The lighthouse lights the tiles around it, and its beam reaches the edge of the board. Enemies are visible only in the light, and only there can you attack them. Most enemies also burn in the light, losing 1 health per turn.
+- **Fuel.** The beam uses 1 per turn while it is on, and night uses 1 more. Without fuel the beam goes out, and at night the circle of light shrinks.
+- **Squads.** Each squad can move once and attack once per turn. To pick up fuel (+3), move onto its tile.
 
-| День | Выбран отряд |
+| Day | Squad selected |
 | --- | --- |
-| ![День: сбор топлива](docs/screenshots/day.png) | ![Доступные для хода клетки](docs/screenshots/select.png) |
+| ![Day: gathering fuel](docs/screenshots/day.png) | ![Tiles the squad can move to](docs/screenshots/select.png) |
 
-Голубым подсвечены клетки, куда отряд может пойти, красным отмечены враги, которых он достаёт.
+Tiles the squad can move to are highlighted in blue, and enemies within its reach are marked in red.
 
-### Отряды
+### Squads
 
-| Отряд | Здоровье | Ход | Урон | Дальность | Цена |
+| Squad | Health | Move | Damage | Range | Cost |
 | --- | --- | --- | --- | --- | --- |
-| Дозорный | 6 | 2 | 3 | 1 | 8 |
-| Стрелок | 4 | 1 | 2 | 3 | 8 |
-| Скороход | 4 | 4 | 1 | 1 | 5 |
+| Watchman | 6 | 2 | 3 | 1 | 8 |
+| Marksman | 4 | 1 | 2 | 3 | 8 |
+| Runner | 4 | 4 | 1 | 1 | 5 |
 
-Одновременно можно держать не больше 6 отрядов. Нанятый отряд действует со следующего хода.
+You can have at most 6 squads at a time. A hired squad can act from the next turn.
 
-### Враги
+### Enemies
 
-| Враг | Здоровье | Шаги в темноте / на свету | Урон отряду / маяку | Горит на свету |
+| Enemy | Health | Steps in the dark / in the light | Damage to squad / lighthouse | Burns in the light |
 | --- | --- | --- | --- | --- |
-| Тень | 4 | 2 / 1 | 2 / 1 | да |
-| Мотылёк | 2 | 3 / 3 | 1 / 1 | да |
-| Панцирник | 8 | 1 / 1 | 3 / 2 | нет |
+| Shadow | 4 | 2 / 1 | 2 / 1 | yes |
+| Moth | 2 | 3 / 3 | 1 / 1 | yes |
+| Shellback | 8 | 1 / 1 | 3 / 2 | no |
 
-## Управление
+## Controls
 
-| Клавиша | Действие |
+| Key | Action |
 | --- | --- |
-| ЛКМ | Выбрать отряд, переместить его или атаковать |
-| Q / E | Повернуть луч |
-| F | Включить или выключить луч |
-| H | Вылечить выбранный отряд на 3 вместо атаки (3 топлива) |
-| G | Поставить фонарь на клетку отряда (5 топлива) |
-| 1 / 2 / 3 | Нанять дозорного, стрелка или скорохода |
-| Пробел | Закончить ход |
-| R | Начать заново |
+| Left mouse button | Select a squad, move it or attack |
+| Q / E | Rotate the beam |
+| F | Turn the beam on or off |
+| H | Heal the selected squad by 3 instead of attacking (3 fuel) |
+| G | Place a lantern on the squad's tile (5 fuel) |
+| 1 / 2 / 3 | Hire a watchman, marksman or runner |
+| Space | End turn |
+| R | Restart |
 
-Фонарь освещает свою клетку и соседние, пока на него не наступит враг.
+A lantern lights its own tile and the adjacent ones until an enemy steps on it.
 
-## Запуск
+## Running the project
 
-Понадобятся Unreal Engine 5.9 и [Git LFS](https://git-lfs.com): без него вместо ассетов скачаются файлы-заглушки.
+You need Unreal Engine 5.9 and [Git LFS](https://git-lfs.com): without it, placeholder files are downloaded instead of the assets.
 
 ```
 git lfs install
 git clone https://github.com/ignatdjagilev/light-house.git
 ```
 
-Откройте `FilmBlank.uproject`, затем уровень `Content/Lighthouse/L_Lighthouse` и нажмите Play.
+Open `FilmBlank.uproject`, then the level `Content/Lighthouse/L_Lighthouse`, and press Play.
 
-## Лицензия
+## License
 
 [MIT](LICENSE)
