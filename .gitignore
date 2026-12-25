@@ -1,0 +1,25 @@
+# Unreal Engine generated folders
+/Binaries/
+/Build/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/Plugins/**/Binaries/
+/Plugins/**/Intermediate/
+
+# Personal developer content
+/Content/Developers/
+/Content/Collections/
+
+# IDE and local settings
+.vs/
+.vscode/
+.idea/
+.mcp.json
+.claude/settings.local.json
+*.sln
+*.slnx
+*.suo
+*.VC.db
+*.opensdf
+*.sdf
